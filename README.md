@@ -1,6 +1,6 @@
 # TrailQuest Web
 
-[Español](README.es.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [License](LICENSE)
+[Español](README.es.md) · [API](https://github.com/David-H-Afonso/TrailQuest.Api) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [License](LICENSE)
 
 React interface for TrailQuest's private activity archive and walking adventures. View steps, health and recorded activities; follow virtual routes with real-place photographs; collect clearly marked stamps; and preview voluntary friend-only sharing. Missing measurements stay missing, not fabricated zeroes.
 
@@ -19,6 +19,8 @@ Real application captures, not mockups; records/accounts were created only for i
 Use a patched **Node 22.12+ or Node 24 LTS**, with npm. The container build pins Node 24 and its image digest.
 
 ```bash
+git clone https://github.com/David-H-Afonso/TrailQuest.Front.git
+cd TrailQuest.Front
 npm ci --no-fund
 npm run dev
 ```

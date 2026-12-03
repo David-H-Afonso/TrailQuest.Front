@@ -1,6 +1,6 @@
 # TrailQuest Web
 
-[English](README.md) · [Contribuir](CONTRIBUTING.md) · [Seguridad](SECURITY.md) · [Licencia](LICENSE)
+[English](README.md) · [API](https://github.com/David-H-Afonso/TrailQuest.Api) · [Contribuir](CONTRIBUTING.md) · [Seguridad](SECURITY.md) · [Licencia](LICENSE)
 
 Interfaz React del archivo privado de actividad y aventuras de TrailQuest. Permite consultar pasos, salud y grabaciones; avanzar por rutas virtuales con fotografías reales; distinguir sellos conseguidos y pendientes; y preparar publicaciones voluntarias para amistades. Las mediciones ausentes no se convierten en ceros inventados.
 
@@ -19,6 +19,8 @@ Capturas reales de la app, no maquetas; las cuentas y registros se crearon solo 
 Usa **Node 22.12+ con parches o Node 24 LTS**, con npm. El contenedor fija Node 24 y el digest de su imagen.
 
 ```bash
+git clone https://github.com/David-H-Afonso/TrailQuest.Front.git
+cd TrailQuest.Front
 npm ci --no-fund
 npm run dev
 ```
