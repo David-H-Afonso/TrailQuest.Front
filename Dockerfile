@@ -12,11 +12,17 @@ RUN test "$(cat VERSION)" = "$RELEASE_VERSION" && SOURCE_REVISION="$SOURCE_REVIS
 
 FROM ${NGINX_IMAGE} AS runtime
 USER 0:0
-# Same-branch, explicitly pinned security patches; return to non-root below.
-RUN apk add --no-cache --upgrade \
-      brotli-libs=1.2.1-r0 curl=8.23.0-r0 libcurl=8.23.0-r0 \
-      libexpat=2.10.0-r0 libxslt=1.1.43-r4 \
-      musl=1.2.6-r3 musl-utils=1.2.6-r3 zlib=1.4-r0
+# Keep the security minimums within the pinned image's Alpine branch.
+# The branch's live indexes can drop older package revisions.
+# The bundled dynamic modules pin the old Nginx and are not loaded by TrailQuest.
+RUN apk del --no-cache nginx-module-geoip nginx-module-image-filter \
+      nginx-module-njs nginx-module-xslt \
+    && apk add --no-cache --upgrade \
+      'brotli-libs>=1.2.1-r0' 'curl>=8.23.0-r0' 'libcurl>=8.23.0-r0' \
+      'libexpat>=2.11.0-r0' 'libxslt>=1.1.43-r4' \
+      'musl>=1.2.6-r3' 'musl-utils>=1.2.6-r3' 'zlib>=1.4-r0' \
+      'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' \
+      'nginx>=1.30.8-r1'
 ARG RELEASE_VERSION=1.0.0
 ARG SOURCE_REVISION=unversioned
 LABEL org.opencontainers.image.title="TrailQuest Web" \

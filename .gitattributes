@@ -1,6 +1,7 @@
 * text=auto
 *.sh text eol=lf
 Dockerfile text eol=lf
+VERSION text eol=lf
 *.conf text eol=lf
 *.template text eol=lf
 *.yml text eol=lf
