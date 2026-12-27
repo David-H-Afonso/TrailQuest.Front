@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+Updates the test-only `jsdom` dependency, whose HTML parser had a published denial-of-service advisory. The web itself does not change.
+
 ## 1.1.0
 
 Settings includes an optional email to sign in with, the list of open sessions with a button to close them, and a way for the owner to set another account's password. Requires TrailQuest API 1.1.0.
