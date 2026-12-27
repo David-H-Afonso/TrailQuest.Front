@@ -2,9 +2,13 @@ import type { ApiProblem } from '../models/adventure';
 
 const messages: Record<string, string> = {
   authentication_required: 'Tu sesión ha terminado. Vuelve a iniciar sesión.',
-  invalid_credentials: 'El usuario o la contraseña no son correctos, o la cuenta no está disponible temporalmente.',
+  invalid_credentials: 'El usuario, el correo o la contraseña no son correctos, o la cuenta no está disponible temporalmente.',
   invalid_account: 'Usa un usuario de 3–32 letras, números, puntos, guiones o guiones bajos, y un nombre de 2–60 caracteres.',
-  invalid_password: 'Usa una contraseña o frase de entre 12 y 128 caracteres.',
+  invalid_password: 'La contraseña no puede estar vacía ni pasar de 128 caracteres.',
+  invalid_email: 'Escribe un correo válido.',
+  email_unavailable: 'Otra cuenta ya usa ese correo.',
+  session_not_found: 'Esa sesión ya estaba cerrada.',
+  user_not_found: 'Esa cuenta ya no existe.',
   username_unavailable: 'Ese nombre de usuario ya está ocupado. Elige otro.',
   owner_required: 'Solo la cuenta propietaria puede gestionar usuarios.',
   setup_complete: 'Esta instalación ya tiene una cuenta propietaria. Inicia sesión.',

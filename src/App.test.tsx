@@ -58,12 +58,23 @@ describe('the local app', () => {
     expect(screen.queryByRole('heading', { name: 'Tokio, paso a paso' })).not.toBeInTheDocument();
   });
   it('uses a username pattern compatible with the browser Unicode-sets grammar', () => {
-    renderApp({ user: null, setupRequired: false });
+    renderApp({ user: null, setupRequired: true });
     const pattern = screen.getByLabelText('Usuario').getAttribute('pattern')!;
     const expression = new RegExp(`^(?:${pattern})$`, 'v');
     expect(expression.test('test-name_3.A')).toBe(true);
     expect(expression.test('bad name')).toBe(false);
     expect(expression.test('a')).toBe(false);
+  });
+  it('signs in with a username or an email', () => {
+    renderApp({ user: null, setupRequired: false });
+    expect(screen.getByLabelText('Usuario o correo')).not.toHaveAttribute('pattern');
+  });
+  it('keeps a session that lasts a year open', () => {
+    const timers = vi.spyOn(window, 'setTimeout');
+    renderApp({ user: { id: 'fixture-owner-id', username: 'fixture-owner', displayName: 'Fixture Owner', isOwner: true }, setupRequired: false, expiresAtUtc: new Date(Date.now() + 365 * 86_400_000).toISOString() });
+    const delays = timers.mock.calls.map(([, delay]) => delay ?? 0);
+    expect(Math.max(...delays)).toBe(2 ** 31 - 1);
+    timers.mockRestore();
   });
   it('offers owner setup without silently claiming existing activity', () => {
     renderApp({ user: null, setupRequired: true });

@@ -24,6 +24,9 @@ import { Button } from './components/elements/Button';
 import { Modal } from './components/elements/Modal';
 import { Toast, type ToastMessage } from './components/elements/Toast';
 
+// Longer delays overflow the timer and make it fire at once.
+const maxTimerDelay = 2 ** 31 - 1;
+
 export default function App() {
   const dispatch = useAppDispatch();
   const { currentData: session, error, refetch } = useGetSessionQuery(undefined, { refetchOnFocus: true });
@@ -35,7 +38,7 @@ export default function App() {
   }, [dispatch]);
   useEffect(() => {
     if (!session?.expiresAtUtc) return;
-    const timer = window.setTimeout(() => dispatch(adventureApi.util.resetApiState()), Math.max(0, new Date(session.expiresAtUtc).getTime() - Date.now()));
+    const timer = window.setTimeout(() => dispatch(adventureApi.util.resetApiState()), Math.min(maxTimerDelay, Math.max(0, new Date(session.expiresAtUtc).getTime() - Date.now())));
     return () => window.clearTimeout(timer);
   }, [dispatch, session?.expiresAtUtc]);
   if (error || (session?.user && demoError)) return <main className="fatal-error"><h1>No se ha podido abrir la sesión</h1><p>Comprueba que el servicio de TrailQuest esté disponible e inténtalo de nuevo.</p><Button icon="refresh" onClick={() => { void refetch(); void refetchDemoStatus(); }}>Reintentar</Button></main>;
@@ -104,7 +107,7 @@ function AuthenticatedApp({ user, demoAvailable, onSessionClosed }: { user: AppU
           <Route path="/activities" element={<ActivitiesPage key={profile} dashboard={dashboard} accountId={user.id} onFeedback={setToast} />} />
           <Route path="/challenges" element={<ChallengesPage key={profile} dashboard={dashboard} accountId={user.id} />} />
           <Route path="/friends" element={<FriendsPage key={profile} dashboard={dashboard} accountId={user.id} />} />
-          <Route path="/settings" element={<SettingsPage key={profile} user={user} dashboard={dashboard} onFeedback={setToast} onUsePersonal={() => changeProfile('personal')} onResetDemo={() => setConfirmReset(true)} onSessionClosed={onSessionClosed} />} />
+          <Route path="/settings" element={<SettingsPage key={profile} user={user} dashboard={dashboard} onFeedback={setToast} onUsePersonal={() => changeProfile('personal')} onResetDemo={() => setConfirmReset(true)} />} />
           <Route path="*" element={<section className="empty-state"><h1>Este sendero no está en el mapa</h1><p>Puedes volver a tu aventura sin perder el progreso.</p><Link className="button button--primary" to="/">Volver a mi aventura</Link></section>} />
         </Routes>}
     {stepEditor && dashboard && <StepEditor key={`${profile}-${stepEditor.date ?? dashboard.today}`} profile={profile} today={dashboard.today} history={dashboard.history} initialDate={stepEditor.date} onClose={() => setStepEditor(null)} onSaved={() => { setStepEditor(null); setToast({ text: 'Pasos guardados. Tu recorrido está actualizado.' }); }} />}

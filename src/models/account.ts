@@ -3,6 +3,15 @@ export interface AppUser {
   username: string;
   displayName: string;
   isOwner: boolean;
+  email?: string | null;
+}
+
+export interface UserSession {
+  id: string;
+  device: string | null;
+  createdAtUtc: string;
+  lastUsedAtUtc: string;
+  isCurrent: boolean;
 }
 
 export interface Session {

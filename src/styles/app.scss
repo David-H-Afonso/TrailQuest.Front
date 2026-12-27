@@ -421,6 +421,7 @@ kbd { border: 1px solid #d8e3e1; box-shadow: 0 1px 0 #d8e3e1; white-space: nowra
 .account-user-list strong, .account-user-list li > div > span { display: block; overflow-wrap: anywhere; }
 .account-user-list strong { font-size: .77rem; }
 .account-user-list li > div > span { color: var(--muted); font-size: .65rem; margin-top: 3px; }
+.account-session-list { margin-top: 20px; }
 .account-scope-note { margin-top: 18px; }
 .garmin-key-form { margin-top: 23px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .garmin-key-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }

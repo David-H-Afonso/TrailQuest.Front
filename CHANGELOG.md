@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+Settings includes an optional email to sign in with, the list of open sessions with a button to close them, and a way for the owner to set another account's password. Requires TrailQuest API 1.1.0.
+
 ## 1.0.0 — unreleased candidate
 
 First independent web-image release: clear photographic passports, compact health/activity views, repaired modal/notice/share flows, optional demo, same-origin API proxy, non-root Nginx and generated version/license inventories.

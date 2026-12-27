@@ -1,4 +1,4 @@
-import type { AppUser, GarminConnection, Session } from '../models/account';
+import type { AppUser, GarminConnection, Session, UserSession } from '../models/account';
 
 // Sensitive form submissions intentionally bypass Redux/RTK Query and its action/devtools history.
 async function submit<T>(path: string, method: string, body?: unknown): Promise<T> {
@@ -22,6 +22,11 @@ export const accountService = {
   setup: (username: string, displayName: string, password: string) => submit<Session>('/auth/setup', 'POST', { username, displayName, password }),
   logout: () => submit<void>('/auth/logout', 'POST', {}),
   changePassword: (currentPassword: string, newPassword: string) => submit<void>('/auth/password', 'POST', { currentPassword, newPassword }),
+  updateEmail: (email: string) => submit<AppUser>('/auth/email', 'PUT', { email }),
+  getSessions: () => submit<UserSession[]>('/auth/sessions', 'GET'),
+  closeSession: (id: string) => submit<void>(`/auth/sessions/${id}`, 'DELETE'),
+  closeOtherSessions: () => submit<void>('/auth/sessions', 'DELETE'),
+  resetPassword: (id: string, password: string) => submit<void>(`/auth/users/${encodeURIComponent(id)}/password`, 'POST', { password }),
   createUser: (username: string, displayName: string, password: string) => submit<AppUser>('/auth/users', 'POST', { username, displayName, password }),
   saveGarmin: (apiKey: string) => submit<GarminConnection>('/connections/garmin', 'PUT', { apiKey }),
   disconnectGarmin: () => submit<void>('/connections/garmin', 'DELETE'),

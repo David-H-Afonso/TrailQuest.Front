@@ -1,10 +1,12 @@
 {
   "name": "trailquest-front",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "license": "MIT",
   "type": "module",
-  "engines": { "node": "^22.12.0 || ^24.0.0" },
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0"
+  },
   "scripts": {
     "predev": "node scripts/build-metadata.mjs",
     "dev": "vite",
