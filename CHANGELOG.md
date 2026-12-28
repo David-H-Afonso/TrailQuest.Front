@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+Adds the page that asks for permission before linking an account to Household, and a list in Settings to see and close those links. Requires TrailQuest API 1.2.0.
+
 ## 1.1.1
 
 Updates the test-only `jsdom` dependency, whose HTML parser had a published denial-of-service advisory. The web itself does not change.

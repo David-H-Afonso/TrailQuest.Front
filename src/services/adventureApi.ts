@@ -2,6 +2,7 @@ import { createApi, fetchBaseQuery, type BaseQueryFn, type FetchArgs, type Fetch
 import { apiRoutes } from '../environments/apiRoutes';
 import type { AdventureRoute, Dashboard, ProfileId, Settings, SyncResult } from '../models/adventure';
 import type { AppUser, GarminConnection, Session } from '../models/account';
+import type { HouseholdLink } from '../models/household';
 import type { ActivityDetail, Challenge, Community, Dataset, DatasetResult, Grant, HealthOverview, Post, RawDocument, ShareRequest, SyncPreferences } from '../models/health';
 
 const request = fetchBaseQuery({
@@ -44,6 +45,8 @@ export const adventureApi = createApi({
     deletePost: builder.mutation<void, string>({ query: (id) => ({ url: `/community/posts/${id}`, method: 'DELETE' }), invalidatesTags: ['Community'] }),
     getGrants: builder.query<Grant[], string>({ query: () => '/integrations/grants', providesTags: ['Grants'] }),
     revokeGrant: builder.mutation<void, string>({ query: (id) => ({ url: `/integrations/grants/${id}`, method: 'DELETE' }), invalidatesTags: ['Grants'] }),
+    getHouseholdLinks: builder.query<HouseholdLink[], string>({ query: () => '/integrations/household', providesTags: ['Grants'] }),
+    unlinkHousehold: builder.mutation<void, string>({ query: (id) => ({ url: `/integrations/household/${id}`, method: 'DELETE' }), invalidatesTags: ['Grants'] }),
     getSession: builder.query<Session, void>({ query: () => '/auth/session' }),
     getConnection: builder.query<GarminConnection, string>({ query: () => '/connections/garmin', providesTags: ['Connection'] }),
     getUsers: builder.query<AppUser[], string>({ query: () => '/auth/users', providesTags: ['Users'] }),
@@ -103,4 +106,5 @@ export const {
   useGetDatasetsQuery, useGetSyncPreferencesQuery, useSaveSyncPreferencesMutation, useSyncAllGarminMutation,
   useGetCommunityQuery, useRequestFriendMutation, useAcceptFriendMutation, useRemoveFriendMutation, useBlockUserMutation,
   usePreviewShareMutation, usePublishShareMutation, useDeletePostMutation, useGetGrantsQuery, useRevokeGrantMutation,
+  useGetHouseholdLinksQuery, useUnlinkHouseholdMutation,
 } = adventureApi;

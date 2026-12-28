@@ -14,6 +14,8 @@ import { JournalPage } from './pages/JournalPage';
 import { PassportPage } from './pages/PassportPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { SignInPage } from './pages/SignInPage';
+import { HouseholdConsentPage } from './pages/HouseholdConsentPage';
+import { householdConsentPath } from './models/household';
 import { HealthPage } from './pages/HealthPage';
 import { ActivitiesPage } from './pages/ActivitiesPage';
 import { ChallengesPage } from './pages/ChallengesPage';
@@ -29,6 +31,7 @@ const maxTimerDelay = 2 ** 31 - 1;
 
 export default function App() {
   const dispatch = useAppDispatch();
+  const { pathname } = useLocation();
   const { currentData: session, error, refetch } = useGetSessionQuery(undefined, { refetchOnFocus: true });
   const { currentData: demoStatus, error: demoError, refetch: refetchDemoStatus } = useGetDemoStatusQuery();
   useEffect(() => {
@@ -44,6 +47,7 @@ export default function App() {
   if (error || (session?.user && demoError)) return <main className="fatal-error"><h1>No se ha podido abrir la sesión</h1><p>Comprueba que el servicio de TrailQuest esté disponible e inténtalo de nuevo.</p><Button icon="refresh" onClick={() => { void refetch(); void refetchDemoStatus(); }}>Reintentar</Button></main>;
   if (!session || (session.user && !demoStatus)) return <main className="loading-state" role="status"><img src="/favicon.svg" alt="" width="48" height="48" /><h1>Abriendo tu cuaderno…</h1></main>;
   const reset = () => dispatch(adventureApi.util.resetApiState());
+  if (session.user && pathname === householdConsentPath) return <HouseholdConsentPage user={session.user} />;
   return session.user ? <AuthenticatedApp key={session.user.id} user={session.user} demoAvailable={demoStatus?.available === true} onSessionClosed={reset} /> : <SignInPage key={session.setupRequired ? 'setup' : 'login'} setupRequired={session.setupRequired} onSignedIn={reset} />;
 }
 

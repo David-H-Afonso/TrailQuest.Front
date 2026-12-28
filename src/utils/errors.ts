@@ -31,6 +31,8 @@ const messages: Record<string, string> = {
   personal_profile_required: 'Cambia a Mis datos para sincronizar o exportar Garmin.',
   route_not_found: 'Esta ruta no está disponible. Elige otra en Explorar.',
   journey_not_found: 'Primero comienza esta aventura desde Explorar.',
+  invalid_redirect_uri: 'Esta dirección de Household no está registrada en TrailQuest.',
+  invalid_household_request: 'La petición de Household no es válida. Vuelve a Household y empieza de nuevo.',
   validation: 'Revisa los campos e inténtalo de nuevo.',
   origin_rejected: 'Abre TrailQuest desde la dirección configurada para esta instalación.',
   secure_origin_required: 'Utiliza la dirección HTTPS de esta instalación.',
